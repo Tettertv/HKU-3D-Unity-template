@@ -8,8 +8,13 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private Transform playerCamera;
     [SerializeField] private PlayerMovement playerMovement; //Direct reference to player movement might want to be turned into a call to the player manager (if im even gonna use that)
 
+    [Header("VFX")]
+    [SerializeField] private GameObject attackVFX1;
+    [SerializeField] private Transform attackVFX1SpawnLocation;
+
     private Transform lockedOnEnemy;
     private bool lockedOn;
+
 
     private CombatState currentState = CombatState.Idle;
 
@@ -82,8 +87,10 @@ public class PlayerCombat : MonoBehaviour
         //Windup stuff here i suppose
         yield return new WaitForSeconds(0.1f);
         StartCoroutine(PushPlayer());
-        AudioManagerScript.Instance.PlayOneShot(swordWhipAudio, transform.position);
+        //AudioManagerScript.Instance.PlayOneShot(swordWhipAudio, transform.position);
+        AttackVFX1Handler();
         SwordHitBox.SetActive(true);
+
         //Main attack
         
         yield return new WaitForSeconds(0.2f);
@@ -93,6 +100,12 @@ public class PlayerCombat : MonoBehaviour
         yield return new WaitForSeconds(0.2f); //All this needs to be called from animator
 
         FinishAttack();
+    }
+
+    private void AttackVFX1Handler()
+    {
+        GameObject VFX = Instantiate(attackVFX1, attackVFX1SpawnLocation.position, attackVFX1SpawnLocation.rotation);
+        Destroy(VFX, 3f);
     }
 
     [Header("AttackStuff that needs to be somewhere else")]
