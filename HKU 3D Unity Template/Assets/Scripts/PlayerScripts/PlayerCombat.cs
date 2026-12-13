@@ -89,11 +89,12 @@ public class PlayerCombat : MonoBehaviour
         StartCoroutine(PushPlayer());
         //AudioManagerScript.Instance.PlayOneShot(swordWhipAudio, transform.position);
         AttackVFX1Handler();
-        SwordHitBox.SetActive(true);
 
         //Main attack
-        
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.1f); //Still main attack but i want the hitbox out slightly later (Animator would fix ts)
+        SwordHitBox.SetActive(true);
+
+        yield return new WaitForSeconds(0.1f);
         StartRecovery(); //recovery (duh
         SwordHitBox.SetActive(false);
 

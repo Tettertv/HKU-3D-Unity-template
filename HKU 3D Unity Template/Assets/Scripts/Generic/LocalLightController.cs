@@ -55,7 +55,7 @@ public class LocalLightController : MonoBehaviour
         }
         else
         {
-            float intensity = intensityCurve.Evaluate(Mathf.Repeat(Time.time / duration, 1f));
+            float intensity = intensityCurve.Evaluate(Mathf.Clamp01(Time.time / duration));
 
             targetLight.intensity = intensity * maxIntensity;
         }
