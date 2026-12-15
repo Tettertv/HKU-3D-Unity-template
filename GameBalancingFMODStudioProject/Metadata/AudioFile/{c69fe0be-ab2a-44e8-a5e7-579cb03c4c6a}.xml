@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{c69fe0be-ab2a-44e8-a5e7-579cb03c4c6a}">
+		<property name="assetPath">
+			<value>FireAttackVar3.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.4334693877551021</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{2eaea6d2-b72b-4c1d-9613-f3a857e8588c}</destination>
+		</relationship>
+	</object>
+</objects>

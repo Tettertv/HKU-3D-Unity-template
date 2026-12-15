@@ -15,10 +15,10 @@ MonoBehaviour:
   Path: ../GameBalancingFMODStudioProject/Build/Desktop/PlayerBank.bank
   Name: PlayerBank
   StudioPath: bank:/PlayerBank
-  lastModified: 639311531955403326
+  lastModified: 639329768750130376
   FileSizes:
   - Name: Desktop
-    Value: 6816
+    Value: 89024
   Exists: 1
 --- !u!114 &-4728307590839121532
 MonoBehaviour:
@@ -35,10 +35,10 @@ MonoBehaviour:
   Path: ../GameBalancingFMODStudioProject/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639311529111488942
+  lastModified: 639329768749341132
   FileSizes:
   - Name: Desktop
-    Value: 1312
+    Value: 1412
   Exists: 1
 --- !u!114 &-2219677984797866642
 MonoBehaviour:
@@ -81,18 +81,24 @@ MonoBehaviour:
   EditorEvents:
   - {fileID: 1676667640134001428}
   - {fileID: 289718166353277118}
+  - {fileID: 3708768962864640491}
+  - {fileID: 8170603991121765359}
   EditorParameters: []
   MasterBanks:
   - {fileID: 5796678040462590588}
   StringsBanks:
   - {fileID: -4728307590839121532}
   cacheVersion: 131861
-  cacheTime: 639311531955403326
+  cacheTime: 639329768750130376
   SerializableEventsDict:
   - key: event:/SwordWhipTest1
     index: 0
   - key: event:/RapierHitTest1
     index: 1
+  - key: event:/PlayerFireAttack1
+    index: 2
+  - key: event:/PlayerHurtSword
+    index: 3
 --- !u!114 &289718166353277118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167,6 +173,33 @@ MonoBehaviour:
   - Name: Desktop
     Value: 506
   Exists: 1
+--- !u!114 &3708768962864640491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerFireAttack1
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerFireAttack1
+  Guid:
+    Data1: 634518791
+    Data2: 1261136595
+    Data3: -494891074
+    Data4: -960014985
+  Banks:
+  - {fileID: -8762911691830188849}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2000
 --- !u!114 &5796678040462590588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,8 +215,35 @@ MonoBehaviour:
   Path: ../GameBalancingFMODStudioProject/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639311529111270979
+  lastModified: 639329768749325794
   FileSizes:
   - Name: Desktop
     Value: 2272
   Exists: 1
+--- !u!114 &8170603991121765359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerHurtSword
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerHurtSword
+  Guid:
+    Data1: -977759880
+    Data2: 1218038285
+    Data3: -1523562871
+    Data4: 913219548
+  Banks:
+  - {fileID: -8762911691830188849}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 483

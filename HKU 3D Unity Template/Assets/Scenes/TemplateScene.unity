@@ -750,7 +750,7 @@ MonoBehaviour:
   attackVFX1SpawnLocation: {fileID: 70517984}
   attackLungeDistance: 1
   attackLungeDuration: 0.2
-  swordWhipAudio: {fileID: 11400000, guid: c0c879ceff2613846b51b731f21ee21e, type: 2}
+  playerAttackAudio: {fileID: 11400000, guid: ac40e7e62379c9c449d48437736ac119, type: 2}
   SwordHitBox: {fileID: 622869}
 --- !u!114 &57344774
 MonoBehaviour:
@@ -867,7 +867,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   maxHealth: 1000
   currentHealth: 0
-  hitSound1: {fileID: 11400000, guid: 386ad65383be98b4d86c1debac4ffd16, type: 2}
+  hitSound1: {fileID: 11400000, guid: 442c8d28272e4a74b82d80957d99a285, type: 2}
 --- !u!1 &70517983
 GameObject:
   m_ObjectHideFlags: 0

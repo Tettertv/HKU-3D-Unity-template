@@ -84,10 +84,10 @@ public class PlayerCombat : MonoBehaviour
 
     private IEnumerator ExecuteAttack() //Stinky function that needs to put in a different class or whatever, that takes information from an SO, but this is game balancing, not optimizing/creating structurally sound shit but whatever who gaf (ITS ME!!!)
     {
+        AudioManagerScript.Instance.PlayOneShot(playerAttackAudio, transform.position);
         //Windup stuff here i suppose
         yield return new WaitForSeconds(0.1f);
         StartCoroutine(PushPlayer());
-        //AudioManagerScript.Instance.PlayOneShot(swordWhipAudio, transform.position);
         AttackVFX1Handler();
 
         //Main attack
@@ -112,7 +112,7 @@ public class PlayerCombat : MonoBehaviour
     [Header("AttackStuff that needs to be somewhere else")]
     [SerializeField] private float attackLungeDistance = 1.0f;
     [SerializeField] private float attackLungeDuration = 0.2f; //All this data should be put into the attacks themselves, not in the main combat controller like here
-    [SerializeField] private AudioEventSO swordWhipAudio;
+    [SerializeField] private AudioEventSO playerAttackAudio;
     [SerializeField] private GameObject SwordHitBox;
     private IEnumerator PushPlayer() //Function that also eneds to be in a different attack class eventually when moving attack logic outta here
     {
