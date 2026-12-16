@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyColliderScript : MonoBehaviour
 {
-    [SerializeField] private float damage;
+    [SerializeField] private int damage;
 
     private void OnTriggerEnter(Collider collider)
     {

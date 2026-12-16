@@ -26,7 +26,27 @@ public class PauseManagerScript : MonoBehaviour
         }
     }
 
-    public void TogglePause()
+    private void OnEnable()
+    {
+        if (InputManager.Instance == null)
+        {
+            Debug.Log("No Input manager found :(");
+            return;
+        }
+        InputManager.Instance.OnTogglePause += TogglePause;
+    }
+
+    private void OnDisable()
+    {
+        if (InputManager.Instance == null)
+        {
+            return;
+        }
+
+        InputManager.Instance.OnTogglePause -= TogglePause;
+    }
+
+    private void TogglePause()
     {
         if (isPaused)
         {

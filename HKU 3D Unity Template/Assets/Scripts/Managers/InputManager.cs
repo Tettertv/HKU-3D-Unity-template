@@ -9,11 +9,15 @@ public class InputManager : MonoBehaviour
     [SerializeField] private InputActionAsset inputActions;
 
     private InputActionMap defaultActionMap;
+    private InputActionMap systemActionMap;
 
     private InputAction moveAction;
     private InputAction jumpAction;
     private InputAction attackAction;
     private InputAction combatLockAction;
+
+    private InputAction togglePauseAction;
+
 
     public event Action<Vector2> OnMove;
     public event Action OnJump;
@@ -22,9 +26,13 @@ public class InputManager : MonoBehaviour
     public event Action OnCombatLock;
     public event Action OnCombatLockOff;
 
+    public event Action OnTogglePause;
+
     private bool holdTriggered;
 
     private int gameplayBlockers = 0;
+
+    private bool wasTalking = false;
 
     public bool GameplayBlocked => gameplayBlockers > 0;
 
@@ -45,6 +53,10 @@ public class InputManager : MonoBehaviour
         attackAction = defaultActionMap.FindAction("Attack");
         combatLockAction = defaultActionMap.FindAction("CombatLock");
 
+        systemActionMap = inputActions.FindActionMap("System");
+
+        togglePauseAction = systemActionMap.FindAction("Pause");
+
         SubscribeInputs();
     }
 
@@ -58,6 +70,8 @@ public class InputManager : MonoBehaviour
 
         attackAction.performed += ctx => OnAttack?.Invoke();
 
+        togglePauseAction.performed += ctx => OnTogglePause?.Invoke();
+
         combatLockAction.started += OnCombatLockStarted;
         combatLockAction.performed += OnCombatLockPerformed;
         combatLockAction.canceled += OnCombatLockCanceled;
@@ -66,13 +80,17 @@ public class InputManager : MonoBehaviour
     private void OnEnable()
     {
         if (defaultActionMap != null && !GameplayBlocked)
+        {
             defaultActionMap.Enable();
+        }
     }
 
     private void OnDisable()
     {
         if (defaultActionMap != null)
+        {
             defaultActionMap.Disable();
+        }
     }
 
     private void OnCombatLockStarted(InputAction.CallbackContext ctx)
@@ -102,7 +120,8 @@ public class InputManager : MonoBehaviour
         {
 
         }
-            defaultActionMap.Disable();
+
+        defaultActionMap.Disable();
     }
 
     public void UnblockGameplay()
@@ -113,6 +132,18 @@ public class InputManager : MonoBehaviour
         {
             defaultActionMap.Enable();
         }
+    }
+
+    public void StartDialogueInput()
+    {
+        BlockGameplay();
+        //playerInput.Dialogue.Enable(); Enable the ActionMap for UI
+    }
+
+    public void StopDialogueInput()
+    {
+        //playerInput.Dialogue.Disable(); Disable the ActionMap for UI
+        UnblockGameplay();
     }
 
     public void PauseGame()
@@ -130,6 +161,8 @@ public class InputManager : MonoBehaviour
     private void OnDestroy()
     {
         if (Instance == this)
+        {
             Instance = null;
+        }
     }
 }
