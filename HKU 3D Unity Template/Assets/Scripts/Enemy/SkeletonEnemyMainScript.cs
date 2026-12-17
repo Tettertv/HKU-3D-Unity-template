@@ -28,8 +28,20 @@ public class SkeletonEnemyMainScript : MonoBehaviour
 
     [SerializeField] private Transform target;
     [SerializeField] private Collider weaponCollider;
+    [SerializeField] private HittableComponent hittableComponent;
+    [SerializeField] private AudioEventSO attackSFX;
 
     [SerializeField] private skeletonEnemyState currentState = skeletonEnemyState.Inactive;
+
+    [Header("HealthStats")]
+    [SerializeField] private int maxHealth;
+    [SerializeField] private GameObject igniteVFX;
+    [SerializeField] private Transform igniteVFXLocation;
+
+    private int currentHealth;
+
+    private bool isIgnited;
+    
 
     private void Awake()
     {
@@ -40,6 +52,24 @@ public class SkeletonEnemyMainScript : MonoBehaviour
     private void Start()
     {
         attackDistance = skeleNavMeshAgent.stoppingDistance;
+        currentHealth = maxHealth;
+        isIgnited = false;
+    }
+
+    private void OnEnable()
+    {
+        if (hittableComponent)
+        {
+            hittableComponent.OnHit += HandleHit;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (hittableComponent)
+        {
+            hittableComponent.OnHit -= HandleHit;
+        }
     }
 
     private void Update()
@@ -158,9 +188,39 @@ public class SkeletonEnemyMainScript : MonoBehaviour
         return Vector3.Distance(transform.position, target.position) < attackDistance;
     }
 
+    private void HandleHit(int damage)
+    {
+        currentHealth -= damage;
+
+        if (!isIgnited)
+        {
+            isIgnited = true;
+            //Instantiate(igniteVFX, igniteVFXLocation.transform);
+        }
+
+        if(currentHealth <= 0 && currentState != skeletonEnemyState.Dead)
+        {
+            GetComponent<Collider>().enabled = false; //Niet clean but its fine
+            skeleAnimator.SetTrigger("Die");
+            ChangeState(skeletonEnemyState.Dead);
+            CombatTargetFinder.RemoveFromTargetPool(this.transform);
+            CombatTargetFinder.Instance.RetryCombatLock();
+        }
+    }
+
     private void ChangeState(skeletonEnemyState newState)
     {
+        if(currentState == skeletonEnemyState.Dead)
+        {
+            return;
+        }
         currentState = newState;
+    }
+
+    public void PlayerIndistance(Transform player)
+    {
+        target = player;
+        ChangeState(skeletonEnemyState.Chasing);
     }
 
     public void EnableWeaponCollider() //Yucky this shouldnt be in this script either but who gaf

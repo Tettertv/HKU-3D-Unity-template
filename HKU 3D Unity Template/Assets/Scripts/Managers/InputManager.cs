@@ -77,6 +77,11 @@ public class InputManager : MonoBehaviour
         combatLockAction.canceled += OnCombatLockCanceled;
     }
 
+    private void Start()
+    {
+        Cursor.visible = false; //Dunno if i wanna have this here idk
+    }
+
     private void OnEnable()
     {
         if (defaultActionMap != null && !GameplayBlocked)

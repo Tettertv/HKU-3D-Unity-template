@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class CombatTargetFinder : MonoBehaviour
 {
     public static List<Transform> enemyTargetPool = new List<Transform>();
+    public static CombatTargetFinder Instance { get; private set; }
 
     private bool lockedOn;
     private Transform currentTarget;
@@ -12,6 +13,8 @@ public class CombatTargetFinder : MonoBehaviour
     [SerializeField] private CinemachineCamera focusCamera;
     [SerializeField] private PlayerMovement playerMovementController;
     [SerializeField] private PlayerCombat playerCombatController;
+
+    [SerializeField] private float minimumDistance;
 
     [SerializeField] private List<Transform> inspectorPool; //Just to see the pool in the editor
 
@@ -37,7 +40,16 @@ public class CombatTargetFinder : MonoBehaviour
         InputManager.Instance.OnCombatLock -= TryCombatLock;
         InputManager.Instance.OnCombatLockOff -= LockOff;
     }
+    private void Awake()
+    {
+        if (Instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
+        Instance = this;
+    }
     private void Update()
     {
         inspectorPool = enemyTargetPool;
@@ -164,17 +176,21 @@ public class CombatTargetFinder : MonoBehaviour
 
         for(int i = 0; i < enemyTargetPool.Count; i++)
         {
-            if(enemyTargetPool[i] != currentTarget)
+            float distanceToTarget = Vector3.Distance(enemyTargetPool[i].position, transform.position);
+            if (distanceToTarget < minimumDistance)
             {
-                Vector3 targetViewport = cam.WorldToViewportPoint(enemyTargetPool[i].position);
-                targetViewport -= Vector3.forward * targetViewport.z; //Removes the Depth part of it for now?
-
-                float targetDistanceFromCenter = Vector3.Distance(targetViewport, center);
-
-                if (targetDistanceFromCenter < shortestDistance)
+                if (enemyTargetPool[i] != currentTarget)
                 {
-                    shortestDistance = targetDistanceFromCenter;
-                    minIndex = i;
+                    Vector3 targetViewport = cam.WorldToViewportPoint(enemyTargetPool[i].position);
+                    targetViewport -= Vector3.forward * targetViewport.z; //Removes the Depth part of it for now?
+
+                    float targetDistanceFromCenter = Vector3.Distance(targetViewport, center);
+
+                    if (targetDistanceFromCenter < shortestDistance)
+                    {
+                        shortestDistance = targetDistanceFromCenter;
+                        minIndex = i;
+                    }
                 }
             }
         }

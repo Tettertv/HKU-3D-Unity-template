@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class HittableComponent : MonoBehaviour
@@ -6,6 +7,9 @@ public class HittableComponent : MonoBehaviour
     [SerializeField] private GameObject hitVFX1;
     [SerializeField] private Transform hitVFX1Location;
     [SerializeField] private int VFX1SpawnAmount;
+
+    [SerializeField] private bool usesEvent;
+    public event Action<int> OnHit;
 
     private int amountOfVFXSpawned;
 
@@ -26,6 +30,11 @@ public class HittableComponent : MonoBehaviour
 
         GetComponent<WobbleTest>()?.Hit(); //Likely Dont want this here
         HandleVFX();
+        if (!usesEvent)
+        {
+            return;
+        }
+        OnHit.Invoke(incomingData.baseDamage);
     }
 
     private void HandleVFX()
